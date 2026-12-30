@@ -171,6 +171,18 @@ public class Ac180pDecodeTests
         Assert.Null(Ac180p.Decode(image).AcEco.Timeout);
     }
 
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(1, true)]
+    [InlineData(2, null)]
+    public void DecodesGridAdaptationWithoutGuessing(int raw, bool? expected)
+    {
+        var image = CapturedImage();
+        image.Store(Ac180p.GridAdaptationSwitch, new ushort[] { (ushort)raw });
+
+        Assert.Equal(expected, Ac180p.Decode(image).GridAdaptationOn);
+    }
+
     [Fact]
     public void BatteryDetailsAreAbsentUntilRead()
     {

@@ -257,6 +257,22 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public string PowerLiftingText => PowerLiftingOn ? "Увімкнено" : "Вимкнено";
 
+    public bool GridAdaptationOn
+    {
+        get => _status?.GridAdaptationOn ?? false;
+        set => _ = WriteAsync(Ac180p.GridAdaptationSwitch, value ? (ushort)1 : (ushort)0);
+    }
+
+    public bool CanControlGridAdaptation => CanControl && _status?.GridAdaptationOn is not null;
+
+    public string GridAdaptationText => _status switch
+    {
+        null => NoValue,
+        { GridAdaptationOn: true } => "Терпить нестабільну мережу, але на батарею може переходити повільніше",
+        { GridAdaptationOn: false } => "Вимкнено",
+        _ => "Станція повідомила невідоме значення",
+    };
+
     public bool AcEcoOn
     {
         get => _status?.AcEco.On ?? false;

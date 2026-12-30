@@ -369,6 +369,20 @@
                                                   VerticalAlignment="Center" />
                                 </Grid>
 
+                                <!-- Lets the station charge from an unstable grid -->
+                                <Grid Margin="0,14,0,0">
+                                    <StackPanel Margin="0,0,50,0">
+                                        <TextBlock Text="Підлаштування під мережу" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Text="{Binding GridAdaptationText}" Style="{StaticResource Detail}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <ToggleButton Style="{StaticResource Switch}"
+                                                  IsChecked="{Binding GridAdaptationOn, Mode=TwoWay}"
+                                                  IsEnabled="{Binding CanControlGridAdaptation}"
+                                                  AutomationProperties.Name="Підлаштування під мережу"
+                                                  HorizontalAlignment="Right"
+                                                  VerticalAlignment="Center" />
+                                </Grid>
+
                                 <!-- ECO: the station turns an output off by itself after hours of a light load -->
                                 <Grid Margin="0,14,0,0">
                                     <StackPanel Margin="0,0,50,0">

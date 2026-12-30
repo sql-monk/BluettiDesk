@@ -24,6 +24,12 @@ public static class Ac180p
     public const ushort ChargingModeRegister = 2020;
     public const ushort PowerLiftingSwitch = 2021;
 
+    /// <summary>
+    /// Grid Enhancement in the manual, Grid Self-Adaption in the app: the station puts up with an unstable grid. The
+    /// address comes from the AC180P definition in Bluetti's bluetti-bluetooth-lib. Not yet confirmed on a real unit.
+    /// </summary>
+    public const ushort GridAdaptationSwitch = 2225;
+
     private const int TemperatureOffset = 40;
     private const int MaxCells = 32;
     private const int MaxTemperatureSensors = 8;
@@ -32,6 +38,7 @@ public static class Ac180p
     public static readonly RegisterRange[] LiveRanges =
     [
         new(100, 50), new(1210, 5), new(1300, 16), new(1430, 3), new(1500, 1), new(2011, 11),
+        new(GridAdaptationSwitch, 1),
     ];
 
     /// <summary>
@@ -84,6 +91,7 @@ public static class Ac180p
             AcOutputOn = r[AcOutputSwitch] == 1,
             DcOutputOn = r[DcOutputSwitch] == 1,
             PowerLiftingOn = r[PowerLiftingSwitch] == 1,
+            GridAdaptationOn = r[GridAdaptationSwitch] switch { 0 => false, 1 => true, _ => null },
             ChargingMode = Enum.IsDefined(mode) ? mode : null,
             AcEco = Eco(r, AcEcoSwitch, AcEcoTimeoutRegister, AcEcoThresholdRegister),
             DcEco = Eco(r, DcEcoSwitch, DcEcoTimeoutRegister, DcEcoThresholdRegister),
@@ -238,6 +246,10 @@ public sealed record StationStatus
     public bool AcOutputOn { get; init; }
     public bool DcOutputOn { get; init; }
     public bool PowerLiftingOn { get; init; }
+
+    /// <summary>Null when the register holds something other than off or on, so its meaning is not known.</summary>
+    public bool? GridAdaptationOn { get; init; }
+
     public ChargingMode? ChargingMode { get; init; }
     public EcoSetting AcEco { get; init; } = EcoSetting.Unknown;
     public EcoSetting DcEco { get; init; } = EcoSetting.Unknown;

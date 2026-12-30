@@ -88,6 +88,7 @@ public static class Ac180pLog
             U16("ac_eco_w", "ECO AC: поріг", "Вт", Ac180p.AcEcoThresholdRegister),
             U16("charging_mode", "Режим заряду (0 стандарт, 1 тихий, 2 турбо)", "", Ac180p.ChargingModeRegister),
             U16("power_lifting_on", "Power Lifting увімкнено", "", Ac180p.PowerLiftingSwitch),
+            U16("grid_adaptation_on", "Підлаштування під мережу увімкнено", "", Ac180p.GridAdaptationSwitch),
         ];
 
         for (var i = 0; i < CellCount; i++)

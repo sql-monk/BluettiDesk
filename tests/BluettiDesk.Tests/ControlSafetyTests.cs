@@ -146,6 +146,27 @@ public sealed class ControlSafetyTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task GridAdaptationWritesOnceAndFollowsTheStation()
+    {
+        await ConnectWithLoadAsync(acWatts: 65);
+
+        await OnUiAsync(() => _viewModel.GridAdaptationOn = true);
+
+        await Eventually(() => _station.Writes.Contains((Ac180p.GridAdaptationSwitch, 1)));
+        await EventuallyOnUi(() => _viewModel.GridAdaptationOn);
+        Assert.Single(_station.Writes);
+    }
+
+    [Fact]
+    public async Task GridAdaptationIsOffLimitsWhenItsValueIsUnknown()
+    {
+        _station.Registers[Ac180p.GridAdaptationSwitch] = 7;
+        await ConnectWithLoadAsync(acWatts: 0);
+
+        Assert.False(await OnUiAsync(() => _viewModel.CanControlGridAdaptation));
+    }
+
+    [Fact]
     public async Task EcoUnderALightLoadAsksAndDecliningSendsNothing()
     {
         // A router on AC: 12 W, below the 25 W at which ECO would cut it after 4 h.
